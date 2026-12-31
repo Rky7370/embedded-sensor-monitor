@@ -1,0 +1,6 @@
+test_id,test_name,test_input_or_setup,expected_result,observed_result,test_outcome
+TC-01,Baseline supplied dataset,"24 records; required columns; valid timestamps, sensor names, numeric values and statuses",PASS expected,PASS: 24 rows; all interface checks passed,PASS
+TC-02,Duplicate identifier,Change SAMPLE-0002 sample_id to SAMPLE-0001,Reject duplicate sample_id,Validator reports duplicate sample_id on the second occurrence,PASS
+TC-03,Unsupported sensor,Change one sensor value to pressure,Reject unsupported sensor,Validator reports unsupported sensor pressure,PASS
+TC-04,Invalid timestamp,Change timestamp to 2026-99-99,Reject invalid timestamp,Validator reports invalid timestamp,PASS
+TC-05,Negative reading,Change value to -5,Reject negative value,Validator reports value must be a non-negative number,PASS
